@@ -1,0 +1,52 @@
+{
+  "run_id": "20261129T172150433648Z_01ec9acf",
+  "started_at_utc": "2026-11-29T17:21:50.433648+00:00",
+  "evaluation_split": "val",
+  "split_manifest_sha256": "53915decc5b371705ad0bf8c8f170d8b6ff517c79ee3a0a45f3e71740dd2bc2e",
+  "train_sha256": "c41f193081ce9ccca9d6fb86e523913ea9a05e570196595b828d167a838a6b3f",
+  "validation_sha256": "2e40e5c38516b546af5a5d61d46b8dddc005ee7e6d86fbaf3e6827477adec1e3",
+  "train_records": 3619,
+  "validation_records": 776,
+  "train_class_counts": {
+    "ham": 3162,
+    "spam": 457
+  },
+  "validation_class_counts": {
+    "ham": 678,
+    "spam": 98
+  },
+  "feature_count": 7065,
+  "preprocessing_summary": {
+    "train": {
+      "records": 3619,
+      "changed_records": 0,
+      "fraction_changed": 0.0
+    },
+    "val": {
+      "records": 776,
+      "changed_records": 0,
+      "fraction_changed": 0.0
+    }
+  },
+  "train_seconds": 0.062389800092205405,
+  "inference_seconds": 0.009138100082054734,
+  "training_scope": "fit the complete model pipeline on training text",
+  "inference_scope": "validation text to probabilities, labels and prediction table",
+  "api_cost": 0.0,
+  "environment": {
+    "python": "3.12.6",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpu_count": 16,
+    "device": "cpu"
+  },
+  "code_sha256": "6290c0ef90333d120d08674001809b7197bc817f5b6100f42378708e3f4d0a3e",
+  "git_commit": "947f33d107e8b39bd4da5e39476784c37ac9d9a4",
+  "git_dirty": true
+}

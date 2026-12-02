@@ -1,0 +1,9 @@
+{
+  "model_label": "M1_raw",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "preprocessing_variant": null,
+  "C": 10.0,
+  "class_weight": "balanced",
+  "threshold": 0.5,
+  "embedding_dim": 384
+}

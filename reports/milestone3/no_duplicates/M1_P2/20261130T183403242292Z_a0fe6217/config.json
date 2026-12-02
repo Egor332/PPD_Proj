@@ -1,0 +1,11 @@
+{
+  "model_label": "M1_P2",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "preprocessing_variant": [
+    "P2"
+  ],
+  "C": 5.0,
+  "class_weight": null,
+  "threshold": 0.5,
+  "embedding_dim": 384
+}
