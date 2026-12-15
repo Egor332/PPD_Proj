@@ -1,0 +1,22 @@
+{
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "temperature": 0.0,
+  "max_tokens": 5,
+  "max_tokens_parameter": "max_tokens",
+  "seed": 42,
+  "request_timeout_seconds": 60,
+  "max_retries": 6,
+  "max_workers": 4,
+  "requests_per_minute": null,
+  "price_per_million_input_tokens": 0.15,
+  "price_per_million_output_tokens": 0.60,
+  "few_shot": {
+    "examples_per_class": 4,
+    "max_characters": 200,
+    "seed": 42
+  },
+  "prompt_candidates": ["v1_minimal", "v2_definition", "v3_base_rate"],
+  "validation_sample_size": null,
+  "test_runs": 3
+}

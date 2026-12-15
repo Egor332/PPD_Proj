@@ -115,6 +115,26 @@ Predictions contain `record_id`, `y_true`, `y_pred` and `p_spam`. Metadata recor
 
 `summary.csv` is updated for the latest batch; earlier individual run directories remain available. The notebook's final markdown summarizes the recorded milestone snapshot and should be reviewed when results are updated. Dependency constraints allow newer library versions, so consult the recorded package versions when reproducing the saved numerical results.
 
+## Milestone 4: LLM, uncertainty, errors and costs
+
+[milestone4.ipynb](milestone4.ipynb) selects the preprocessing variant, the embedding model settings and the LLM prompt on validation (train -> val). It then refits the selected configurations on train + val, evaluates them once on test, and runs a grouped 5-fold cross-validation of the final configurations. Outputs are written to `reports/milestone4/`.
+
+The LLM is called through the OpenAI-compatible Chat Completions API (OpenAI or Gemini, set `provider` and `model` in `configs/llm.json`). Put the key in a git-ignored `.env` file in the repository root:
+
+```text
+OPENAI_API_KEY=...
+# or GEMINI_API_KEY=...
+```
+
+Without a key, the notebook skips the LLM cells. The same runs can be started from a terminal; interrupted runs resume from `responses.jsonl`:
+
+```bash
+python -m sms_spam.llm --split val --modes zero_shot few_shot
+python -m sms_spam.llm --split test --modes zero_shot --prompts v2_definition --runs 3
+```
+
+Each LLM run directory stores `config.json` (model, date, full prompt, few-shot examples, parameters, parsing rules), `responses.jsonl` (raw responses, returned model identifier, tokens, latency), `predictions.csv` and `metrics.json`.
+
 ## Optional data maintenance
 
 To reproduce the frozen splits from the source file:
