@@ -1,0 +1,38 @@
+{
+  "f1_spam": 0.9797979797979798,
+  "precision_spam": 0.97,
+  "recall_spam": 0.9897959183673469,
+  "macro_f1": 0.9884218850245439,
+  "accuracy": 0.9948453608247423,
+  "pr_auc": 0.9805422890805806,
+  "average_precision": 0.9613907006101409,
+  "tn": 675,
+  "fp": 3,
+  "fn": 1,
+  "tp": 97,
+  "confusion_matrix": [
+    [
+      675,
+      3
+    ],
+    [
+      1,
+      97
+    ]
+  ],
+  "class_labels": [
+    "ham",
+    "spam"
+  ],
+  "invalid_responses": 0,
+  "invalid_rate": 0.0,
+  "api_errors": 0,
+  "prompt_tokens": 25684,
+  "completion_tokens": 7752,
+  "estimated_cost_usd": 0.018049,
+  "mean_latency_seconds": 3.5086535567078094,
+  "response_models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "system_fingerprints": []
+}

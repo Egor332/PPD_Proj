@@ -1,0 +1,74 @@
+{
+  "provider": "gemini",
+  "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+  "model": "gemini-3.1-flash-lite",
+  "request_parameters": {
+    "temperature": 0.0,
+    "max_tokens": 16
+  },
+  "split": "val",
+  "records": 776,
+  "record_ids_sha256": "ab45617c1154d23750c4ef6eb1330a51d2c1d2ca9803e3986d341ad7c40f9509",
+  "mode": "few_shot",
+  "prompt_id": "v2_definition",
+  "system_prompt": "You classify SMS messages as spam or ham.\nspam: unsolicited commercial or fraudulent messages, for example prize or lottery claims, premium-rate numbers, adverts, subscription offers, or requests to call or text a number to claim something.\nham: ordinary messages between people, including informal language, slang, abbreviations and typos.\nYou are given several SMS messages, one per line, each starting with its id. Reply with exactly one line per message, in the same order. Each line is the message id, a single space, and one lowercase word: spam or ham. Do not add any other text.",
+  "user_template": "Messages:\\n{id} {text}\\n...\\nLabels:",
+  "batch_size": 100,
+  "max_tokens_per_message": 16,
+  "few_shot_examples": [
+    {
+      "record_id": "sms_003155",
+      "label": "ham",
+      "text": "I tagged MY friends that you seemed to count as YOUR friends."
+    },
+    {
+      "record_id": "sms_004992",
+      "label": "spam",
+      "text": "Phony \u00a3350 award - Todays Voda numbers ending XXXX are selected to receive a \u00a3350 award. If you have a match please call 08712300220 quoting claim code 3100 standard rates app"
+    },
+    {
+      "record_id": "sms_003877",
+      "label": "ham",
+      "text": "Okie but i scared u say i fat... Then u dun wan me already..."
+    },
+    {
+      "record_id": "sms_000189",
+      "label": "spam",
+      "text": "Please call our customer service representative on FREEPHONE 0808 145 4742 between 9am-11pm as you have WON a guaranteed \u00a31000 cash or \u00a35000 prize!"
+    },
+    {
+      "record_id": "sms_002173",
+      "label": "ham",
+      "text": "I wont. So wat's wit the guys"
+    },
+    {
+      "record_id": "sms_001270",
+      "label": "spam",
+      "text": "Can U get 2 phone NOW? I wanna chat 2 set up meet Call me NOW on 09096102316 U can cum here 2moro Luv JANE xx Calls\u00a31/minmoremobsEMSPOBox45PO139WA"
+    },
+    {
+      "record_id": "sms_005067",
+      "label": "ham",
+      "text": "But your brother transfered only  &lt;#&gt;  +  &lt;#&gt; . Pa."
+    },
+    {
+      "record_id": "sms_005118",
+      "label": "spam",
+      "text": "Get 3 Lions England tone, reply lionm 4 mono or lionp 4 poly. 4 more go 2 www.ringtones.co.uk, the original n best. Tones 3GBP network operator rates apply."
+    }
+  ],
+  "few_shot_selection": {
+    "examples_per_class": 4,
+    "max_characters": 200,
+    "seed": 42
+  },
+  "few_shot_format": "one demonstration batch of the selected examples, then the query batch",
+  "parsing_rules": "Several messages share one request. Each response line is a record id and one label, spam or ham. Lines are matched by id. If the response has no ids and exactly one label per message, lines are matched in order. A message with no label is invalid and is scored as the wrong class. Unparsed messages from a longer batch are sent again in a smaller batch.",
+  "run_index": 0,
+  "invalid_response_rule": "scored as the opposite of the reference label",
+  "prices_per_million_tokens": {
+    "input": 0.25,
+    "output": 1.5
+  },
+  "started_at_utc": "2026-12-16T19:20:24.042138+00:00"
+}

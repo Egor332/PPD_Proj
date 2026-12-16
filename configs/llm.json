@@ -1,16 +1,16 @@
 {
-  "provider": "openai",
-  "model": "gpt-4o-mini",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
   "temperature": 0.0,
-  "max_tokens": 5,
+  "max_tokens": 16,
   "max_tokens_parameter": "max_tokens",
-  "seed": 42,
+  "seed": null,
   "request_timeout_seconds": 60,
   "max_retries": 6,
   "max_workers": 4,
-  "requests_per_minute": null,
-  "price_per_million_input_tokens": 0.15,
-  "price_per_million_output_tokens": 0.60,
+  "requests_per_minute": 14,
+  "price_per_million_input_tokens": 0.25,
+  "price_per_million_output_tokens": 1.50,
   "few_shot": {
     "examples_per_class": 4,
     "max_characters": 200,
@@ -18,5 +18,6 @@
   },
   "prompt_candidates": ["v1_minimal", "v2_definition", "v3_base_rate"],
   "validation_sample_size": null,
-  "test_runs": 3
+  "test_runs": 3,
+  "batch_size": 100
 }

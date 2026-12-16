@@ -11,6 +11,7 @@ from sms_spam.final_eval import near_duplicate_groups
 from sms_spam.llm import (
     LLMConfig,
     build_messages,
+    parse_batch_labels,
     parse_label,
     predictions_from_labels,
     run_llm_classification,
@@ -136,6 +137,25 @@ class LLMRunTests(unittest.TestCase):
                 config=LLMConfig(), train=records, client=FakeClient(),
                 output_dir=directory, progress=False,
             )
+
+
+class BatchParsingTests(unittest.TestCase):
+    def test_labels_match_record_ids_in_any_order(self):
+        response = "sms_000002 spam\nsms_000001 ham\n"
+        self.assertEqual(
+            parse_batch_labels(response, ["sms_000001", "sms_000002"]),
+            {"sms_000001": "ham", "sms_000002": "spam"},
+        )
+
+    def test_bare_labels_match_in_order_only_when_complete(self):
+        self.assertEqual(
+            parse_batch_labels("ham\nspam\n", ["sms_000001", "sms_000002"]),
+            {"sms_000001": "ham", "sms_000002": "spam"},
+        )
+        self.assertEqual(
+            parse_batch_labels("ham\n", ["sms_000001", "sms_000002"]),
+            {"sms_000001": None, "sms_000002": None},
+        )
 
 
 class StatsTests(unittest.TestCase):

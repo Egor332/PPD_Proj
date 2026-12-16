@@ -1,0 +1,29 @@
+{
+  "provider": "gemini",
+  "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+  "model": "gemini-3.1-flash-lite",
+  "request_parameters": {
+    "temperature": 0.0,
+    "max_tokens": 16
+  },
+  "split": "test",
+  "records": 776,
+  "record_ids_sha256": "10a35b5d20156ad611b91d952e622fd7692a054c5b96727ad3d4211f59a62723",
+  "mode": "zero_shot",
+  "prompt_id": "v2_definition",
+  "system_prompt": "You classify SMS messages as spam or ham.\nspam: unsolicited commercial or fraudulent messages, for example prize or lottery claims, premium-rate numbers, adverts, subscription offers, or requests to call or text a number to claim something.\nham: ordinary messages between people, including informal language, slang, abbreviations and typos.\nYou are given several SMS messages, one per line, each starting with its id. Reply with exactly one line per message, in the same order. Each line is the message id, a single space, and one lowercase word: spam or ham. Do not add any other text.",
+  "user_template": "Messages:\\n{id} {text}\\n...\\nLabels:",
+  "batch_size": 100,
+  "max_tokens_per_message": 16,
+  "few_shot_examples": [],
+  "few_shot_selection": null,
+  "few_shot_format": "alternating user/assistant turns before the query",
+  "parsing_rules": "Several messages share one request. Each response line is a record id and one label, spam or ham. Lines are matched by id. If the response has no ids and exactly one label per message, lines are matched in order. A message with no label is invalid and is scored as the wrong class. Unparsed messages from a longer batch are sent again in a smaller batch.",
+  "run_index": 1,
+  "invalid_response_rule": "scored as the opposite of the reference label",
+  "prices_per_million_tokens": {
+    "input": 0.25,
+    "output": 1.5
+  },
+  "started_at_utc": "2026-12-16T19:23:04.172727+00:00"
+}

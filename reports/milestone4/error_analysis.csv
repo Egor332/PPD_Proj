@@ -1,45 +1,51 @@
-record_id,label,text,B1,P2,M_raw,M_P2,M_p_spam,n_wrong,wrong_models
-sms_002771,spam,Burger King - Wanna play footy at a top stadium? Get 2 Burger King before 1st Sept and go Large or Super with Coca-Cola and walk out a winner,ham,ham,ham,ham,0.009,4,"B1, P2, M_raw, M_P2"
-sms_001470,spam,Hi its LUCY Hubby at meetins all day Fri & I will B alone at hotel U fancy cumin over? Pls leave msg 2day 09099726395 Lucy x Calls£1/minMobsmoreLKPOBOX177HP51FL,ham,ham,ham,ham,0.108,4,"B1, P2, M_raw, M_P2"
-sms_002403,spam,Babe: U want me dont u baby! Im nasty and have a thing 4 filthyguys. Fancy a rude time with a sexy bitch. How about we go slo n hard! Txt XXX SLO(4msgs),ham,ham,ham,ham,0.021,4,"B1, P2, M_raw, M_P2"
-sms_001876,spam,Would you like to see my XXX pics they are so hot they were nearly banned in the uk!,ham,ham,spam,ham,0.351,3,"B1, P2, M_P2"
-sms_005452,spam,"Latest News! Police station toilet stolen, cops have nothing to go on!",ham,ham,spam,ham,0.179,3,"B1, P2, M_P2"
-sms_001319,spam,"Win the newest “Harry Potter and the Order of the Phoenix (Book 5) reply HARRY, answer 5 questions - chance to be the first among readers!",ham,ham,spam,ham,0.271,3,"B1, P2, M_P2"
-sms_000530,spam,You will recieve your tone within the next 24hrs. For Terms and conditions please see Channel U Teletext Pg 750,ham,ham,spam,ham,0.497,3,"B1, P2, M_P2"
-sms_003693,ham,"Sir, i am waiting for your call, once free please call me.",spam,ham,spam,ham,0.194,2,"B1, M_raw"
-sms_002681,spam,"New Tones This week include: 1)McFly-All Ab.., 2) Sara Jorge-Shock.. 3) Will Smith-Switch.. To order follow instructions on next message",ham,ham,spam,spam,0.888,2,"B1, P2"
-sms_000475,spam,Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur Mob? Join the UK's largest Dogging Network by txting MOAN to 69888Nyt. ec2a. 31p.msg@150p,ham,ham,spam,spam,0.87,2,"B1, P2"
-sms_001459,spam,CLAIRE here am havin borin time & am now alone U wanna cum over 2nite? Chat now 09099725823 hope 2 C U Luv CLAIRE xx Calls£1/minmoremobsEMSPOBox45PO139WA,ham,ham,spam,spam,0.56,2,"B1, P2"
-sms_004822,spam,Check Out Choose Your Babe Videos @ sms.shsex.netUN fgkslpoPW fgkslpo,ham,ham,spam,spam,0.58,2,"B1, P2"
-sms_002916,spam,Sorry! U can not unsubscribe yet. THE MOB offer package has a min term of 54 weeks> pls resubmit request after expiry. Reply THEMOB HELP 4 more info,ham,ham,spam,spam,0.712,2,"B1, P2"
-sms_000762,spam,"Romantic Paris. 2 nights, 2 flights from £79 Book now 4 next year. Call 08704439680Ts&Cs apply.",ham,ham,spam,spam,0.63,2,"B1, P2"
-sms_004476,spam,Want explicit SEX in 30 secs? Ring 02073162414 now! Costs 20p/min,ham,ham,spam,spam,0.995,2,"B1, P2"
-sms_003865,spam,"Oh my god! I've found your number again! I'm so glad, text me back xafter this msgs cst std ntwk chg £1.50",ham,ham,spam,spam,0.726,2,"B1, P2"
-sms_005540,spam,Want explicit SEX in 30 secs? Ring 02073162414 now! Costs 20p/min Gsex POBOX 2667 WC1N 3XX,ham,ham,spam,spam,0.989,2,"B1, P2"
-sms_003839,ham,Early bird! Any purchases yet?,ham,ham,spam,ham,0.181,1,M_raw
-sms_001517,ham,I wonder if you'll get this text?,ham,ham,spam,ham,0.229,1,M_raw
-sms_003591,ham,I've sent my wife your text. After we buy them she'll tell you what to do. So just relax. We should go get them this wkend.,ham,ham,spam,ham,0.213,1,M_raw
-sms_000975,ham,what is your account number?,ham,ham,spam,ham,0.29,1,M_raw
-sms_003352,ham,Sorry i cant take your call right now. It so happens that there r 2waxsto do wat you want. She can come and ill get her medical insurance. And she'll be able to deliver and have basic care. I'm currently shopping for the right medical insurance for her. So just give me til friday morning. Thats when i.ll see the major person that can guide me to the right insurance.,ham,ham,spam,ham,0.102,1,M_raw
-sms_004895,ham,Send me the new number,ham,ham,spam,ham,0.123,1,M_raw
-sms_003545,ham,I'm e person who's doing e sms survey...,ham,ham,spam,ham,0.2,1,M_raw
-sms_001300,ham,Your daily text from me – a favour this time,ham,ham,spam,ham,0.364,1,M_raw
-sms_002869,ham,"Mum, i've sent you many many messages since i got here. I just want to know that you are actually getting them. Do enjoy the rest of your day.",ham,ham,spam,ham,0.263,1,M_raw
-sms_003833,ham,Let's pool our money together and buy a bunch of lotto tickets. If we win I get &lt;#&gt; % u get &lt;#&gt; %. Deal?,ham,ham,spam,ham,0.288,1,M_raw
-sms_004536,ham,I have no money 4 steve mate! !,ham,ham,spam,ham,0.38,1,M_raw
-sms_001227,ham,"sir, you will receive the account no another 1hr time. Sorry for the delay.",ham,ham,spam,ham,0.181,1,M_raw
-sms_003891,ham,Unlimited texts. Limited minutes.,ham,ham,spam,ham,0.339,1,M_raw
-sms_004674,spam,"Customer service announcement. We recently tried to make a delivery to you but were unable to do so, please call 07099833605 to re-schedule. Ref:9280114",ham,spam,spam,spam,0.96,1,B1
-sms_001508,spam,Thanks for the Vote. Now sing along with the stars with Karaoke on your mobile. For a FREE link just reply with SING now.,spam,ham,spam,spam,0.828,1,P2
-sms_001046,spam,"We know someone who you know that fancies you. Call 09058097218 to find out who. POBox 6, LS15HB 150p",ham,spam,spam,spam,0.992,1,B1
-sms_003303,spam,RCT' THNQ Adrian for U text. Rgds Vatian,spam,spam,spam,ham,0.415,1,M_P2
-sms_000879,spam,Sunshine Quiz Wkly Q! Win a top Sony DVD player if u know which country Liverpool played in mid week? Txt ansr to 82277. £1.50 SP:Tyrone,ham,spam,spam,spam,0.991,1,B1
-sms_000376,spam,"Thanks for your Ringtone Order, Reference T91. You will be charged GBP 4 per week. You can unsubscribe at anytime by calling customer services on 09057039994",ham,spam,spam,spam,0.985,1,B1
-sms_002072,spam,Sexy Singles are waiting for you! Text your AGE followed by your GENDER as wither M or F E.G.23F. For gay men text your AGE followed by a G. e.g.23G.,spam,ham,spam,spam,0.72,1,P2
-sms_005380,spam,The current leading bid is 151. To pause this auction send OUT. Customer Care: 08718726270,ham,spam,spam,spam,0.917,1,B1
-sms_002831,spam,Send a logo 2 ur lover - 2 names joined by a heart. Txt LOVE NAME1 NAME2 MOBNO eg LOVE ADAM EVE 07123456789 to 87077 Yahoo! POBox36504W45WQ TxtNO 4 no ads 150p.,ham,spam,spam,spam,0.93,1,B1
-sms_000984,spam,"Congrats! 2 mobile 3G Videophones R yours. call 09063458130 now! videochat wid your mates, play java games, Dload polyPH music, noline rentl.",ham,spam,spam,spam,0.998,1,B1
-sms_001700,spam,"Free msg. Sorry, a service you ordered from 81303 could not be delivered as you do not have sufficient credit. Please top up to receive the service.",ham,spam,spam,spam,0.998,1,B1
-sms_003065,spam,"Hi babe its Jordan, how r u? Im home from abroad and lonely, text me back if u wanna chat xxSP visionsms.com Text stop to stopCost 150p 08712400603",spam,spam,spam,ham,0.349,1,M_P2
-sms_001719,spam,WOW! The Boys R Back. TAKE THAT 2007 UK Tour. Win VIP Tickets & pre-book with VIP Club. Txt CLUB to 81303. Trackmarque Ltd info@vipclub4u.,ham,spam,spam,spam,0.993,1,B1
-sms_000416,spam,100 dating service cal;l 09064012103 box334sk38ch,ham,spam,spam,spam,0.964,1,B1
+record_id,label,text,B1,P2,M_raw,M_P2,L_zero_shot,L_few_shot,M_p_spam,n_wrong,wrong_models
+sms_005452,spam,"Latest News! Police station toilet stolen, cops have nothing to go on!",ham,ham,spam,ham,ham,ham,0.179,5,"B1, P2, M_P2, L_zero_shot, L_few_shot"
+sms_002771,spam,Burger King - Wanna play footy at a top stadium? Get 2 Burger King before 1st Sept and go Large or Super with Coca-Cola and walk out a winner,ham,ham,ham,ham,spam,spam,0.009,4,"B1, P2, M_raw, M_P2"
+sms_001470,spam,Hi its LUCY Hubby at meetins all day Fri & I will B alone at hotel U fancy cumin over? Pls leave msg 2day 09099726395 Lucy x Calls£1/minMobsmoreLKPOBOX177HP51FL,ham,ham,ham,ham,spam,spam,0.108,4,"B1, P2, M_raw, M_P2"
+sms_002403,spam,Babe: U want me dont u baby! Im nasty and have a thing 4 filthyguys. Fancy a rude time with a sexy bitch. How about we go slo n hard! Txt XXX SLO(4msgs),ham,ham,ham,ham,spam,spam,0.021,4,"B1, P2, M_raw, M_P2"
+sms_001876,spam,Would you like to see my XXX pics they are so hot they were nearly banned in the uk!,ham,ham,spam,ham,spam,spam,0.351,3,"B1, P2, M_P2"
+sms_003303,spam,RCT' THNQ Adrian for U text. Rgds Vatian,spam,spam,spam,ham,ham,ham,0.415,3,"M_P2, L_zero_shot, L_few_shot"
+sms_001319,spam,"Win the newest “Harry Potter and the Order of the Phoenix (Book 5) reply HARRY, answer 5 questions - chance to be the first among readers!",ham,ham,spam,ham,spam,spam,0.271,3,"B1, P2, M_P2"
+sms_000530,spam,You will recieve your tone within the next 24hrs. For Terms and conditions please see Channel U Teletext Pg 750,ham,ham,spam,ham,spam,spam,0.497,3,"B1, P2, M_P2"
+sms_002385,ham,Your pussy is perfect!,ham,ham,ham,ham,spam,spam,0.009,2,"L_zero_shot, L_few_shot"
+sms_003533,ham,Prepare to be pounded every night...,ham,ham,ham,ham,spam,spam,0.004,2,"L_zero_shot, L_few_shot"
+sms_003693,ham,"Sir, i am waiting for your call, once free please call me.",spam,ham,spam,ham,ham,ham,0.194,2,"B1, M_raw"
+sms_004714,ham,Thats cool princess! I will cover your face in hot sticky cum :),ham,ham,ham,ham,spam,spam,0.01,2,"L_zero_shot, L_few_shot"
+sms_002681,spam,"New Tones This week include: 1)McFly-All Ab.., 2) Sara Jorge-Shock.. 3) Will Smith-Switch.. To order follow instructions on next message",ham,ham,spam,spam,spam,spam,0.888,2,"B1, P2"
+sms_000475,spam,Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur Mob? Join the UK's largest Dogging Network by txting MOAN to 69888Nyt. ec2a. 31p.msg@150p,ham,ham,spam,spam,spam,spam,0.87,2,"B1, P2"
+sms_001459,spam,CLAIRE here am havin borin time & am now alone U wanna cum over 2nite? Chat now 09099725823 hope 2 C U Luv CLAIRE xx Calls£1/minmoremobsEMSPOBox45PO139WA,ham,ham,spam,spam,spam,spam,0.56,2,"B1, P2"
+sms_004822,spam,Check Out Choose Your Babe Videos @ sms.shsex.netUN fgkslpoPW fgkslpo,ham,ham,spam,spam,spam,spam,0.58,2,"B1, P2"
+sms_002916,spam,Sorry! U can not unsubscribe yet. THE MOB offer package has a min term of 54 weeks> pls resubmit request after expiry. Reply THEMOB HELP 4 more info,ham,ham,spam,spam,spam,spam,0.712,2,"B1, P2"
+sms_000762,spam,"Romantic Paris. 2 nights, 2 flights from £79 Book now 4 next year. Call 08704439680Ts&Cs apply.",ham,ham,spam,spam,spam,spam,0.63,2,"B1, P2"
+sms_004476,spam,Want explicit SEX in 30 secs? Ring 02073162414 now! Costs 20p/min,ham,ham,spam,spam,spam,spam,0.995,2,"B1, P2"
+sms_003865,spam,"Oh my god! I've found your number again! I'm so glad, text me back xafter this msgs cst std ntwk chg £1.50",ham,ham,spam,spam,spam,spam,0.726,2,"B1, P2"
+sms_005540,spam,Want explicit SEX in 30 secs? Ring 02073162414 now! Costs 20p/min Gsex POBOX 2667 WC1N 3XX,ham,ham,spam,spam,spam,spam,0.989,2,"B1, P2"
+sms_003839,ham,Early bird! Any purchases yet?,ham,ham,spam,ham,ham,ham,0.181,1,M_raw
+sms_001517,ham,I wonder if you'll get this text?,ham,ham,spam,ham,ham,ham,0.229,1,M_raw
+sms_003591,ham,I've sent my wife your text. After we buy them she'll tell you what to do. So just relax. We should go get them this wkend.,ham,ham,spam,ham,ham,ham,0.213,1,M_raw
+sms_000975,ham,what is your account number?,ham,ham,spam,ham,ham,ham,0.29,1,M_raw
+sms_003352,ham,Sorry i cant take your call right now. It so happens that there r 2waxsto do wat you want. She can come and ill get her medical insurance. And she'll be able to deliver and have basic care. I'm currently shopping for the right medical insurance for her. So just give me til friday morning. Thats when i.ll see the major person that can guide me to the right insurance.,ham,ham,spam,ham,ham,ham,0.102,1,M_raw
+sms_004895,ham,Send me the new number,ham,ham,spam,ham,ham,ham,0.123,1,M_raw
+sms_002846,ham,Today iZ Yellow rose day. If u love my frndship give me 1 misscall &amp; send this to ur frndZ &amp; See how many miss calls u get. If u get 6missed U marry ur Lover.,ham,ham,ham,ham,ham,spam,0.017,1,L_few_shot
+sms_004350,ham,You give us back my id proof and  &lt;#&gt;  rs. We wont allow you to work. We will come to your home within days,ham,ham,ham,ham,spam,ham,0.013,1,L_zero_shot
+sms_003545,ham,I'm e person who's doing e sms survey...,ham,ham,spam,ham,ham,ham,0.2,1,M_raw
+sms_001300,ham,Your daily text from me – a favour this time,ham,ham,spam,ham,ham,ham,0.364,1,M_raw
+sms_000008,ham,As per your request 'Melle Melle (Oru Minnaminunginte Nurungu Vettam)' has been set as your callertune for all Callers. Press *9 to copy your friends Callertune,ham,ham,ham,ham,spam,ham,0.043,1,L_zero_shot
+sms_002869,ham,"Mum, i've sent you many many messages since i got here. I just want to know that you are actually getting them. Do enjoy the rest of your day.",ham,ham,spam,ham,ham,ham,0.263,1,M_raw
+sms_003833,ham,Let's pool our money together and buy a bunch of lotto tickets. If we win I get &lt;#&gt; % u get &lt;#&gt; %. Deal?,ham,ham,spam,ham,ham,ham,0.288,1,M_raw
+sms_004536,ham,I have no money 4 steve mate! !,ham,ham,spam,ham,ham,ham,0.38,1,M_raw
+sms_001227,ham,"sir, you will receive the account no another 1hr time. Sorry for the delay.",ham,ham,spam,ham,ham,ham,0.181,1,M_raw
+sms_003891,ham,Unlimited texts. Limited minutes.,ham,ham,spam,ham,ham,ham,0.339,1,M_raw
+sms_004674,spam,"Customer service announcement. We recently tried to make a delivery to you but were unable to do so, please call 07099833605 to re-schedule. Ref:9280114",ham,spam,spam,spam,spam,spam,0.96,1,B1
+sms_001508,spam,Thanks for the Vote. Now sing along with the stars with Karaoke on your mobile. For a FREE link just reply with SING now.,spam,ham,spam,spam,spam,spam,0.828,1,P2
+sms_001046,spam,"We know someone who you know that fancies you. Call 09058097218 to find out who. POBox 6, LS15HB 150p",ham,spam,spam,spam,spam,spam,0.992,1,B1
+sms_000879,spam,Sunshine Quiz Wkly Q! Win a top Sony DVD player if u know which country Liverpool played in mid week? Txt ansr to 82277. £1.50 SP:Tyrone,ham,spam,spam,spam,spam,spam,0.991,1,B1
+sms_000376,spam,"Thanks for your Ringtone Order, Reference T91. You will be charged GBP 4 per week. You can unsubscribe at anytime by calling customer services on 09057039994",ham,spam,spam,spam,spam,spam,0.985,1,B1
+sms_002072,spam,Sexy Singles are waiting for you! Text your AGE followed by your GENDER as wither M or F E.G.23F. For gay men text your AGE followed by a G. e.g.23G.,spam,ham,spam,spam,spam,spam,0.72,1,P2
+sms_005380,spam,The current leading bid is 151. To pause this auction send OUT. Customer Care: 08718726270,ham,spam,spam,spam,spam,spam,0.917,1,B1
+sms_002831,spam,Send a logo 2 ur lover - 2 names joined by a heart. Txt LOVE NAME1 NAME2 MOBNO eg LOVE ADAM EVE 07123456789 to 87077 Yahoo! POBox36504W45WQ TxtNO 4 no ads 150p.,ham,spam,spam,spam,spam,spam,0.93,1,B1
+sms_000984,spam,"Congrats! 2 mobile 3G Videophones R yours. call 09063458130 now! videochat wid your mates, play java games, Dload polyPH music, noline rentl.",ham,spam,spam,spam,spam,spam,0.998,1,B1
+sms_001700,spam,"Free msg. Sorry, a service you ordered from 81303 could not be delivered as you do not have sufficient credit. Please top up to receive the service.",ham,spam,spam,spam,spam,spam,0.998,1,B1
+sms_003065,spam,"Hi babe its Jordan, how r u? Im home from abroad and lonely, text me back if u wanna chat xxSP visionsms.com Text stop to stopCost 150p 08712400603",spam,spam,spam,ham,spam,spam,0.349,1,M_P2
+sms_001719,spam,WOW! The Boys R Back. TAKE THAT 2007 UK Tour. Win VIP Tickets & pre-book with VIP Club. Txt CLUB to 81303. Trackmarque Ltd info@vipclub4u.,ham,spam,spam,spam,spam,spam,0.993,1,B1
+sms_000416,spam,100 dating service cal;l 09064012103 box334sk38ch,ham,spam,spam,spam,spam,spam,0.964,1,B1

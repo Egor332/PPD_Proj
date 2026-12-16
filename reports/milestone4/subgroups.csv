@@ -27,3 +27,17 @@ M_P2,has_phone_or_shortcode=True,74,74,0.972972972972973,1.0,2
 M_P2,length_bin=<=50,338,3,0.6666666666666666,1.0,1
 M_P2,length_bin=51-120,251,14,0.7857142857142857,1.0,3
 M_P2,length_bin=>120,187,81,0.9382716049382716,1.0,5
+L_zero_shot,has_url=False,761,83,0.9759036144578314,0.9418604651162791,7
+L_zero_shot,has_url=True,15,15,1.0,1.0,0
+L_zero_shot,has_phone_or_shortcode=False,702,24,0.9166666666666666,0.8148148148148148,7
+L_zero_shot,has_phone_or_shortcode=True,74,74,1.0,1.0,0
+L_zero_shot,length_bin=<=50,338,3,0.6666666666666666,0.5,3
+L_zero_shot,length_bin=51-120,251,14,0.9285714285714286,0.8666666666666667,3
+L_zero_shot,length_bin=>120,187,81,1.0,0.9878048780487805,1
+L_few_shot,has_url=False,761,83,0.9759036144578314,0.9529411764705882,6
+L_few_shot,has_url=True,15,15,1.0,1.0,0
+L_few_shot,has_phone_or_shortcode=False,702,24,0.9166666666666666,0.8461538461538461,6
+L_few_shot,has_phone_or_shortcode=True,74,74,1.0,1.0,0
+L_few_shot,length_bin=<=50,338,3,0.6666666666666666,0.5,3
+L_few_shot,length_bin=51-120,251,14,0.9285714285714286,0.9285714285714286,2
+L_few_shot,length_bin=>120,187,81,1.0,0.9878048780487805,1

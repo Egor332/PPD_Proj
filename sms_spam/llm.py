@@ -75,6 +75,21 @@ PARSING_RULES = (
     "refusal, explanation without a leading label, API failure after retries) is invalid. "
     "Invalid responses stay in the evaluation and are scored as the wrong class."
 )
+BATCH_PARSING_RULES = (
+    "Several messages share one request. Each response line is a record id and one "
+    "label, spam or ham. Lines are matched by id. If the response has no ids and exactly "
+    "one label per message, lines are matched in order. A message with no label is "
+    "invalid and is scored as the wrong class. Unparsed messages from a longer batch are "
+    "sent again in a smaller batch."
+)
+_SINGLE_REPLY = "Reply with exactly one lowercase word: spam or ham."
+_BATCH_REPLY = (
+    "You are given several SMS messages, one per line, each starting with its id. "
+    "Reply with exactly one line per message, in the same order. "
+    "Each line is the message id, a single space, and one lowercase word: spam or ham. "
+    "Do not add any other text."
+)
+_TOKENS_PER_MESSAGE = 16
 _PREFIX_WORDS = {"label", "answer", "classification", "category"}
 
 
@@ -103,12 +118,15 @@ class LLMConfig:
     prompt_candidates: tuple[str, ...] = tuple(PROMPTS)
     validation_sample_size: int | None = None
     test_runs: int = 3
+    batch_size: int = 1
 
     def __post_init__(self) -> None:
         if self.provider not in PROVIDERS:
             raise ValueError(f"Unknown provider {self.provider!r}; choose one of {list(PROVIDERS)}.")
         if self.max_tokens_parameter not in ("max_tokens", "max_completion_tokens"):
             raise ValueError("max_tokens_parameter must be max_tokens or max_completion_tokens.")
+        if isinstance(self.batch_size, bool) or not isinstance(self.batch_size, int) or self.batch_size < 1:
+            raise ValueError("batch_size must be an integer of at least 1.")
         unknown = set(self.prompt_candidates) - set(PROMPTS)
         if unknown:
             raise ValueError(f"Unknown prompts {sorted(unknown)}.")
@@ -196,6 +214,67 @@ def build_messages(
             messages.append({"role": "assistant", "content": example.label})
     messages.append({"role": "user", "content": prompt["user"].format(text=text)})
     return messages
+
+
+def batch_system(prompt_id: str) -> str:
+    """Same classification instructions, with one id-and-label line per message."""
+    system = PROMPTS[prompt_id]["system"]
+    if _SINGLE_REPLY not in system:
+        raise ValueError(f"Prompt {prompt_id} has no single-label reply instruction to replace.")
+    return system.replace(_SINGLE_REPLY, _BATCH_REPLY)
+
+
+def format_batch_query(records: pd.DataFrame) -> str:
+    lines = [f"{row.record_id} {' '.join(row.text.split())}" for row in records.itertuples(index=False)]
+    return "Messages:\n" + "\n".join(lines) + "\nLabels:"
+
+
+def build_batch_messages(
+    prompt_id: str, records: pd.DataFrame, examples: pd.DataFrame | None = None,
+) -> list[dict[str, str]]:
+    """One request for many messages. Few-shot is a single demonstration batch."""
+    messages = [{"role": "system", "content": batch_system(prompt_id)}]
+    if examples is not None and len(examples):
+        messages.append({"role": "user", "content": format_batch_query(examples)})
+        messages.append({
+            "role": "assistant",
+            "content": "\n".join(f"{row.record_id} {row.label}" for row in examples.itertuples(index=False)),
+        })
+    messages.append({"role": "user", "content": format_batch_query(records)})
+    return messages
+
+
+def parse_batch_labels(response: str | None, record_ids: list[str]) -> dict[str, str | None]:
+    """Match labels by record id, or by order when every line is a bare label."""
+    assigned = {record_id: None for record_id in record_ids}
+    if not response:
+        return assigned
+    text = response.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\n?", "", text)
+        text = re.sub(r"\n?```$", "", text)
+    expected = set(record_ids)
+    id_labels: dict[str, str] = {}
+    bare: list[str] = []
+    saw_id = False
+    for line in text.splitlines():
+        lowered = line.lower()
+        ids = [found for found in re.findall(r"sms_\d+", lowered) if found in expected]
+        words = re.sub(r"[^a-z]+", " ", lowered).split()
+        labels = [word for word in words if word in LABELS]
+        if ids and labels:
+            saw_id = True
+            id_labels.setdefault(ids[0], labels[0])
+        elif not ids and len(labels) == 1 and len(words) <= 4:
+            bare.append(labels[0])
+    if saw_id:
+        for record_id in record_ids:
+            assigned[record_id] = id_labels.get(record_id)
+        return assigned
+    if len(bare) == len(record_ids):
+        for record_id, label in zip(record_ids, bare):
+            assigned[record_id] = label
+    return assigned
 
 
 def parse_label(response: str | None) -> str | None:
@@ -327,16 +406,25 @@ def _run_config(
         ).hexdigest(),
         "mode": mode,
         "prompt_id": prompt_id,
-        "system_prompt": PROMPTS[prompt_id]["system"],
-        "user_template": PROMPTS[prompt_id]["user"],
+        "system_prompt": batch_system(prompt_id) if config.batch_size > 1 else PROMPTS[prompt_id]["system"],
+        "user_template": (
+            "Messages:\\n{id} {text}\\n...\\nLabels:"
+            if config.batch_size > 1 else PROMPTS[prompt_id]["user"]
+        ),
+        "batch_size": config.batch_size,
+        "max_tokens_per_message": _TOKENS_PER_MESSAGE if config.batch_size > 1 else None,
         "few_shot_examples": (
             examples[["record_id", "label", "text"]].to_dict(orient="records")
             if examples is not None else []
         ),
         "few_shot_selection": settings["few_shot"] if examples is not None else None,
-        "few_shot_format": "alternating user/assistant turns before the query",
+        "few_shot_format": (
+            "one demonstration batch of the selected examples, then the query batch"
+            if config.batch_size > 1 and examples is not None
+            else "alternating user/assistant turns before the query"
+        ),
+        "parsing_rules": BATCH_PARSING_RULES if config.batch_size > 1 else PARSING_RULES,
         "run_index": run_index,
-        "parsing_rules": PARSING_RULES,
         "invalid_response_rule": "scored as the opposite of the reference label",
         "prices_per_million_tokens": {
             "input": config.price_per_million_input_tokens,
@@ -352,6 +440,81 @@ def _load_responses(path: Path) -> pd.DataFrame:
     frame = pd.DataFrame(lines)
     # Later lines (retries of earlier failures) take precedence.
     return frame.drop_duplicates("record_id", keep="last").reset_index(drop=True)
+
+
+def _response_entry(
+    record_id: str, result: dict[str, object], raw_response: str | None, *,
+    split: str, mode: str, prompt_id: str, run_index: int, requested_model: str,
+    bill: bool, batch_size_sent: int,
+) -> dict[str, object]:
+    return {
+        "record_id": record_id, "split": split, "mode": mode, "prompt_id": prompt_id,
+        "run_index": run_index, "requested_model": requested_model,
+        "requested_at_utc": datetime.now(timezone.utc).isoformat(),
+        "raw_response": raw_response,
+        "finish_reason": result["finish_reason"],
+        "response_model": result["response_model"],
+        "system_fingerprint": result["system_fingerprint"],
+        "prompt_tokens": result["prompt_tokens"] if bill else 0,
+        "completion_tokens": result["completion_tokens"] if bill else 0,
+        "latency_seconds": result["latency_seconds"],
+        "attempts": result["attempts"],
+        "error": result["error"],
+        "parsed_label": parse_label(raw_response),
+        "batch_size_sent": batch_size_sent,
+    }
+
+
+def _classify_batch(
+    chunk_ids: list[str], frame: pd.DataFrame, *, client, config: LLMConfig,
+    limiter: _RateLimiter, prompt_id: str, examples: pd.DataFrame | None,
+    split: str, mode: str, run_index: int,
+) -> list[dict[str, object]]:
+    """One request for the chunk. Messages without a label are sent again in smaller chunks."""
+    rows = frame.loc[list(chunk_ids)].reset_index()
+    messages = build_batch_messages(prompt_id, rows, examples)
+    call_config = replace(config, max_tokens=max(32, _TOKENS_PER_MESSAGE * len(chunk_ids)))
+    result = call_llm(client, call_config, messages, limiter)
+    shared = dict(
+        split=split, mode=mode, prompt_id=prompt_id, run_index=run_index,
+        requested_model=config.model, batch_size_sent=len(chunk_ids),
+    )
+    if result["error"]:
+        return [
+            _response_entry(record_id, result, None, bill=index == 0, **shared)
+            for index, record_id in enumerate(chunk_ids)
+        ]
+
+    labels = parse_batch_labels(result["raw_response"], list(chunk_ids))
+    found = [record_id for record_id in chunk_ids if labels[record_id]]
+    missing = [record_id for record_id in chunk_ids if not labels[record_id]]
+    entries = [
+        _response_entry(record_id, result, labels[record_id], bill=index == 0, **shared)
+        for index, record_id in enumerate(found)
+    ]
+    if not missing:
+        return entries
+    if len(chunk_ids) == 1:
+        return [_response_entry(chunk_ids[0], result, result["raw_response"], bill=True, **shared)]
+    if not found:
+        midpoint = len(chunk_ids) // 2
+        left = _classify_batch(
+            chunk_ids[:midpoint], frame, client=client, config=config, limiter=limiter,
+            prompt_id=prompt_id, examples=examples, split=split, mode=mode, run_index=run_index,
+        )
+        right = _classify_batch(
+            chunk_ids[midpoint:], frame, client=client, config=config, limiter=limiter,
+            prompt_id=prompt_id, examples=examples, split=split, mode=mode, run_index=run_index,
+        )
+        if left:
+            left[0]["prompt_tokens"] = (left[0]["prompt_tokens"] or 0) + (result["prompt_tokens"] or 0)
+            left[0]["completion_tokens"] = (left[0]["completion_tokens"] or 0) + (result["completion_tokens"] or 0)
+        return left + right
+    entries.extend(_classify_batch(
+        missing, frame, client=client, config=config, limiter=limiter,
+        prompt_id=prompt_id, examples=examples, split=split, mode=mode, run_index=run_index,
+    ))
+    return entries
 
 
 def run_llm_classification(
@@ -415,27 +578,45 @@ def run_llm_classification(
         write_lock = threading.Lock()
         texts = dict(zip(pending["record_id"], pending["text"]))
 
-        def work(record_id: str) -> dict[str, object]:
+        def work(record_id: str) -> list[dict[str, object]]:
             messages = build_messages(prompt_id, texts[record_id], examples)
             result = call_llm(client, config, messages, limiter)
-            return {
+            return [{
                 "record_id": record_id, "split": split, "mode": mode, "prompt_id": prompt_id,
                 "run_index": run_index, "requested_model": config.model,
                 "requested_at_utc": datetime.now(timezone.utc).isoformat(),
                 **result, "parsed_label": parse_label(result["raw_response"]),
-            }
+            }]
 
+        if config.batch_size == 1:
+            jobs = [[record_id] for record_id in texts]
+        else:
+            ordered = pending["record_id"].tolist()
+            jobs = [ordered[start:start + config.batch_size] for start in range(0, len(ordered), config.batch_size)]
+            indexed = pending.set_index("record_id")
+
+            def work_batch(chunk_ids: list[str]) -> list[dict[str, object]]:
+                return _classify_batch(
+                    chunk_ids, indexed, client=client, config=config, limiter=limiter,
+                    prompt_id=prompt_id, examples=examples, split=split, mode=mode,
+                    run_index=run_index,
+                )
+
+        worker = work if config.batch_size == 1 else work_batch
         with log_path.open("a", encoding="utf-8") as log, ThreadPoolExecutor(
             max_workers=max(1, config.max_workers)
         ) as pool:
-            futures = [pool.submit(work, record_id) for record_id in texts]
+            futures = [pool.submit(worker, job if config.batch_size > 1 else job[0]) for job in jobs]
+            finished_records = 0
             for count, future in enumerate(as_completed(futures), start=1):
-                entry = future.result()
+                entries = future.result()
                 with write_lock:
-                    log.write(json.dumps(entry, ensure_ascii=False) + "\n")
+                    for entry in entries:
+                        log.write(json.dumps(entry, ensure_ascii=False) + "\n")
                     log.flush()
-                if progress and (count % 100 == 0 or count == len(futures)):
-                    print(f"[{name}] {count}/{len(futures)} requests done", flush=True)
+                finished_records += len(entries)
+                if progress and (count == len(futures) or finished_records % 100 < len(entries)):
+                    print(f"[{name}] {finished_records}/{len(pending)} records done", flush=True)
 
     responses = _load_responses(log_path)
     responses = responses[responses["record_id"].isin(records["record_id"])]
