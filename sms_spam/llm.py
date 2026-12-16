@@ -624,6 +624,9 @@ def run_llm_classification(
     predictions = predictions_from_labels(records, parsed)
     metrics = evaluate_predictions(predictions)
     usage = responses[["prompt_tokens", "completion_tokens"]].fillna(0).sum()
+    # In batch mode every message of a request carries that request's latency and only the
+    # first one carries its tokens.
+    batch_sizes = responses.get("batch_size_sent", pd.Series(1, index=responses.index)).fillna(1)
     metrics.update({
         "invalid_responses": int((predictions["parsed_label"] == "invalid").sum()),
         "invalid_rate": float((predictions["parsed_label"] == "invalid").mean()),
@@ -635,6 +638,8 @@ def run_llm_classification(
             + usage["completion_tokens"] * config.price_per_million_output_tokens / 1e6
         ),
         "mean_latency_seconds": float(responses["latency_seconds"].mean()),
+        "latency_seconds_per_message": float((responses["latency_seconds"] / batch_sizes).mean()),
+        "api_requests": int((responses["prompt_tokens"].fillna(0) > 0).sum()),
         "response_models": sorted(set(responses["response_model"].dropna())),
         "system_fingerprints": sorted(set(responses["system_fingerprint"].dropna())),
     })
